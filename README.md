@@ -38,7 +38,7 @@ hugo server
 
 No git? Download the ZIP from GitHub (**Code → Download ZIP**), unpack it as `themes/tsachpina`, then copy `exampleSite` as above.
 
-Open http://localhost:1313. Then:
+`hugo server` starts a private preview on your own computer: open http://localhost:1313 in your browser. It shows the example site, a made-up researcher and their discussion board, and updates as you edit. Nothing is public until you publish (step 7). Then:
 
 1. **Make it yours:** edit `hugo.toml`: title, `params.brand`, `params.hero`, `params.now`, `params.social`, menus.
 2. **Your profile:** fill `content/about.md` (layout `profile`): name, headline, affiliation, experience, education, interests, languages. The page text is the About section. Keep `interests` and `skills` above the `[profile]` and `[[…]]` tables.
