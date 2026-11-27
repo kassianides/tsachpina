@@ -15,7 +15,7 @@ link is root-relative because the server shows this page at any missing path.
   {{- end }}
 </head>
 <body class="lost">
-  <a class="brand lost__brand" href="{{ "/" | relLangURL }}">
+  <a class="brand lost__brand" href="{{ site.Home.RelPermalink }}">
     {{ partial "logo.html" . }}
     {{- with site.Params.brand }}
     <span class="brand__name">{{ .name }}{{ with .suffix }} <span class="brand__suffix">{{ . }}</span>{{ end }}</span>
@@ -32,7 +32,7 @@ link is root-relative because the server shows this page at any missing path.
     </div>
     <div class="lost__body">
       <p class="lost__text">{{ T "not_found_text" }}</p>
-      <a class="lost__btn" href="{{ "/" | relLangURL }}">
+      <a class="lost__btn" href="{{ site.Home.RelPermalink }}">
         {{ T "back_home" }}
         <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>

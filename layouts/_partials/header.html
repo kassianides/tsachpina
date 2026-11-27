@@ -1,6 +1,6 @@
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" href="{{ "/" | relLangURL }}">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">
       {{ partial "logo.html" . }}
       {{- with site.Params.brand }}
     <span class="brand__name">{{ .name }}{{ with .suffix }} <span class="brand__suffix">{{ . }}</span>{{ end }}</span>

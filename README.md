@@ -2,7 +2,7 @@
 
 A young, playful Hugo theme for ideas. It presents any academic project or subject as a **discussion board** that readers can take part in, beside an **author profile** where academics and anyone with ideas present themselves and their work. Fully static, no cookies, strict Content-Security-Policy.
 
-**Live:** [kassianides.com](https://kassianides.com/) · **About the theme:** [kassianides.com/tsachpina](https://kassianides.com/tsachpina/) · **Licence:** MIT
+**Live demo:** [kassianides.github.io/tsachpina](https://kassianides.github.io/tsachpina/) · **In use:** [kassianides.com](https://kassianides.com/) · **About the theme:** [kassianides.com/tsachpina](https://kassianides.com/tsachpina/) · **Licence:** MIT
 
 ![Tsachpina with its example site: the discussion board on the home page](images/screenshot.png)
 
