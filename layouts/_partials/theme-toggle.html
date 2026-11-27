@@ -1,0 +1,10 @@
+{{- /*
+Light/dark switch: a half moon in light mode, a sun in dark mode. Hidden until
+site.js takes over (it does nothing without JavaScript); the choice is applied
+before the page paints by js/theme-init.js.
+*/ -}}
+<button class="icon-btn theme-toggle" type="button" hidden
+  data-dark="{{ T "dark_mode" }}" data-light="{{ T "light_mode" }}" title="{{ T "dark_mode" }}" aria-label="{{ T "dark_mode" }}">
+  <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" fill="currentColor"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></g></svg>
+</button>

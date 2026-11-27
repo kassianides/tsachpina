@@ -1,0 +1,34 @@
+{{- /*
+Self-hosted FiraGO (SIL Open Font License, see static/fonts/firago/OFL.txt).
+All 15 weights in roman and italic. The four extra-thin styles sit below the
+usual 100 so every weight has its own number; browsers download only the
+files a page actually uses. The @font-face rules are written to their own
+fingerprinted stylesheet (no inline CSS, so a strict CSP works).
+*/ -}}
+{{- $weights := slice
+  (dict "name" "Two" "weight" 20)
+  (dict "name" "Four" "weight" 40)
+  (dict "name" "Eight" "weight" 60)
+  (dict "name" "Hair" "weight" 80)
+  (dict "name" "Thin" "weight" 100)
+  (dict "name" "UltraLight" "weight" 150)
+  (dict "name" "ExtraLight" "weight" 200)
+  (dict "name" "Light" "weight" 300)
+  (dict "name" "Book" "weight" 350)
+  (dict "name" "Regular" "weight" 400)
+  (dict "name" "Medium" "weight" 500)
+  (dict "name" "SemiBold" "weight" 600)
+  (dict "name" "Bold" "weight" 700)
+  (dict "name" "ExtraBold" "weight" 800)
+  (dict "name" "Heavy" "weight" 900)
+}}
+{{- $css := "" }}
+{{- range $weights }}
+  {{- $italic := cond (eq .name "Regular") "Italic" (printf "%sItalic" .name) }}
+  {{- $css = printf "%s@font-face{font-family:\"FiraGO\";font-style:normal;font-weight:%d;font-display:swap;src:url(\"%s\") format(\"woff2\")}\n" $css .weight (printf "fonts/firago/FiraGO-%s.woff2" .name | relURL) }}
+  {{- $css = printf "%s@font-face{font-family:\"FiraGO\";font-style:italic;font-weight:%d;font-display:swap;src:url(\"%s\") format(\"woff2\")}\n" $css .weight (printf "fonts/firago/FiraGO-%s.woff2" $italic | relURL) }}
+{{- end }}
+<link rel="preload" href="{{ "fonts/firago/FiraGO-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- with resources.FromString "css/fonts.css" $css | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+{{- end }}

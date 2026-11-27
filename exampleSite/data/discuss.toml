@@ -1,0 +1,234 @@
+# Example data for the discussion board on the home page (content/_index.md, data = 'discuss').
+# Everything below is MADE-UP EXAMPLE DATA about a fictional town, written for the
+# theme and covered by its MIT licence. Replace it with your own; the page redraws itself.
+#
+# Scores are 0 to 5 unless stated. Text is plain; keep lines short.
+
+title = 'What to discuss, what to argue, what to change'
+context = 'Example Town · community choices'
+example = true   # shows "Example data" labels; set to false once the data is real
+
+# ── 1. Value curve ──────────────────────────────────────────────────────────
+# One curve for one audience. Factors are what that audience wants, phrased as
+# outcomes, never as policies. Higher is always better for the audience.
+# style: primary (thick, accent), solid, dashed, dotted. hidden = true starts off.
+[curve]
+  title = 'Where the proposals differ'
+  subtitle = 'For families in Example Town. Six outcomes, each scored 0 to 5; higher is better for them.'
+
+  reading = [
+    'Far ahead on safe streets, green space and a library that is open when people are free.',
+    'Parity is enough on parking: every plan keeps it.',
+    'Events are left to the council plan on purpose.',
+  ]
+
+  [[curve.series]]
+    id = 'mine'
+    name = 'My proposal'
+    style = 'primary'
+  [[curve.series]]
+    id = 'council'
+    name = 'Council plan'
+    style = 'solid'
+  [[curve.series]]
+    id = 'none'
+    name = 'Doing nothing'
+    style = 'dashed'
+
+  [[curve.factors]]
+    name = 'Safe walk to school'
+    scores = { mine = 5, council = 3, none = 2 }
+    source = 'assumption'
+  [[curve.factors]]
+    name = 'Green space nearby'
+    scores = { mine = 5, council = 2, none = 2 }
+    source = 'assumption'
+  [[curve.factors]]
+    name = 'Library open evenings'
+    scores = { mine = 4, council = 1, none = 1 }
+    source = 'assumption'
+  [[curve.factors]]
+    name = 'Parking near shops'
+    scores = { mine = 3, council = 3, none = 3 }
+    source = 'assumption'
+  [[curve.factors]]
+    name = 'Big summer events'
+    scores = { mine = 1, council = 5, none = 2 }
+    source = 'assumption'
+  [[curve.factors]]
+    name = 'Low cost to taxpayers'
+    scores = { mine = 4, council = 2, none = 5 }
+    source = 'assumption'
+
+  # Shaded bands. "from" and "to" count factors from 1. kind: raise, create or skip.
+  [[curve.zones]]
+    from = 1
+    to = 2
+    kind = 'raise'
+    label = 'Raise'
+    note = 'wanted, underfunded'
+  [[curve.zones]]
+    from = 3
+    to = 3
+    kind = 'create'
+    label = 'Create'
+    note = 'nobody offers it'
+  [[curve.zones]]
+    from = 5
+    to = 5
+    kind = 'skip'
+    label = "Don't compete"
+    note = 'others own it'
+
+# ── 2. Priorities ───────────────────────────────────────────────────────────
+# Each subject scores 0 to 5 per criterion, in the order the criteria are listed.
+[priorities]
+  title = 'Priorities: score the subjects'
+  subtitle = 'Weighted score out of 100. Drag a weight or a score to re-rank.'
+  badge = 'Focus'
+
+  [[priorities.criteria]]
+    name = 'Urgency'
+    weight = 1.0
+  [[priorities.criteria]]
+    name = 'Support'
+    weight = 1.0
+  [[priorities.criteria]]
+    name = 'Feasibility'
+    weight = 1.2
+  [[priorities.criteria]]
+    name = 'Impact'
+    weight = 1.2
+
+  [[priorities.subjects]]
+    name = 'Safe routes to school'
+    scores = [5, 4, 4, 5]
+  [[priorities.subjects]]
+    name = 'A pocket park'
+    scores = [3, 5, 4, 4]
+  [[priorities.subjects]]
+    name = 'Library evening hours'
+    scores = [3, 4, 5, 3]
+  [[priorities.subjects]]
+    name = 'Market square repaving'
+    scores = [2, 3, 2, 3]
+
+# ── 3. The case ─────────────────────────────────────────────────────────────
+[case]
+  title = 'The case'
+  subject = 'Safe routes to school'   # the subject this case is written for
+  subtitle = 'For the focus subject, in six parts'
+  rows = [
+    { label = 'Who', text = 'Parents of primary-school children who live within a mile of school' },
+    { label = 'Why', text = 'Children walking to school on their own, safely' },
+    { label = 'Before', text = 'Busy crossings with no lights; most children are driven' },
+    { label = 'How', text = 'Two crossings, lower speed near schools, a walking-bus rota' },
+    { label = 'After', text = 'Fewer cars at the gate; children walk with friends' },
+    { label = 'Alternatives', text = 'Driving, the school bus, doing nothing' },
+  ]
+
+# ── 4. Messaging ────────────────────────────────────────────────────────────
+[messaging]
+  title = 'Messaging: pick the line, see it live'
+  preview_label = 'Example Town · Streets'
+  preview_links = 'Meetings · Sources'
+  primary_action = 'Join the discussion'
+  secondary_action = 'Read the case'
+  lines = [
+    { headline = 'Let them walk.', sub = 'Safely.', recommended = true, note = 'Recommended: short, and about the children, not the cars' },
+    { headline = 'Two crossings.', sub = 'A thousand walks a week.' },
+    { headline = 'Fewer cars at the gate.', sub = 'More friends on the way.' },
+  ]
+
+# ── 5. Sessions ─────────────────────────────────────────────────────────────
+# Each question belongs to a session (by its number in the list, from 1).
+[sessions]
+  title = 'The next meetings'
+  subtitle = 'One question per slot and one outcome per question. The numbers match the table.'
+
+  [[sessions.list]]
+    title = 'Streets: open evening'
+    date = '2026-12-01'
+    place = 'Town hall'
+    status = 'Open for questions'
+  [[sessions.list]]
+    title = 'The park and the library'
+    date = '2026-12-15'
+    place = 'Library'
+    status = 'Planning'
+
+  [[sessions.questions]]
+    session = 1
+    question = 'Which two crossings come first?'
+    outcome = 'A ranked shortlist'
+  [[sessions.questions]]
+    session = 1
+    question = 'Who runs the walking-bus rota?'
+    outcome = 'Three volunteers'
+  [[sessions.questions]]
+    session = 2
+    question = 'Which empty plot becomes the park?'
+    outcome = 'One site, agreed'
+  [[sessions.questions]]
+    session = 2
+    question = 'Which evenings should the library open?'
+    outcome = 'Two evenings, trialled'
+
+# ── Open decisions ──────────────────────────────────────────────────────────
+# Each has options, a recommended option (counted from 1) and the reason.
+[decisions]
+  title = 'Open decisions'
+  subtitle = 'Pick on the page; your picks are saved in this browser. Copy them as text to send them on.'
+  [[decisions.list]]
+    question = 'Where should the first meeting happen?'
+    options = ['Town hall', 'Online', 'Both']
+    recommended = 3
+    reason = 'Parents with young children can join from home'
+  [[decisions.list]]
+    question = 'Start with crossings or the park?'
+    options = ['Crossings', 'Park']
+    recommended = 1
+    reason = 'Safety first, and it costs less'
+
+# ── Hypotheses ──────────────────────────────────────────────────────────────
+# IDs stay for life. status: untested, supported, weakened or refuted.
+[hypotheses]
+  title = 'What has to be true'
+  subtitle = 'Each hypothesis keeps its ID; evidence is added under it, never instead of it.'
+  weakest = 'H2'
+  weakest_note = 'If too few parents volunteer, the walking bus waits for the crossings.'
+  list = [
+    { id = 'H1', text = 'Parents would let children walk if crossings were safe', rests_on = 'E1', status = 'untested' },
+    { id = 'H2', text = 'Enough parents will volunteer for a walking bus', rests_on = 'E2', status = 'untested' },
+  ]
+  experiment = 'Test H2: ask the school newsletter for volunteers. Fewer than 6 replies delays the walking bus.'
+
+# ── 6. Next topics ──────────────────────────────────────────────────────────
+# impact: high, medium or low. effort: small, medium or large.
+[topics]
+  title = 'Next topics: impact and effort'
+  subtitle = 'Drag a topic to change its effort or impact. Tap one to queue it for the next meeting.'
+  items = [
+    { name = 'Lower speed near schools', impact = 'high', effort = 'small', queued = true },
+    { name = 'Pocket park', impact = 'high', effort = 'large' },
+    { name = 'Library evening trial', impact = 'medium', effort = 'small' },
+    { name = 'Bike racks at the station', impact = 'medium', effort = 'small' },
+    { name = 'Repave the market square', impact = 'low', effort = 'large' },
+  ]
+
+# ── 7. What this rests on ───────────────────────────────────────────────────
+# kind: observed, owner, inference or assumption.
+[sources]
+  title = "What this rests on, and what it doesn't"
+  count = 6
+  count_label = 'example sources'
+  claims = [
+    { id = 'E1', claim = 'Most children within a mile are driven to school', kind = 'assumption', source = 'example: replace with a survey and its link' },
+    { id = 'E2', claim = 'Parents volunteered for the school fair last year', kind = 'observed', source = 'example: replace with your source' },
+    { id = 'E3', claim = 'I start with streets', kind = 'owner', source = 'my choice' },
+  ]
+  unverified_title = 'Not verified yet'
+  unverified = [
+    'Traffic counts near the schools are estimates',
+    'Costs for the crossings are from one quote',
+  ]

@@ -1,0 +1,10 @@
+{{- with resources.Get "js/theme-init.js" }}
+  {{- with . | js.Build (dict "minify" (not hugo.IsDevelopment)) | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+  {{- end }}
+{{- end }}
+{{- with resources.Get "js/site.js" }}
+  {{- with . | js.Build (dict "minify" (not hugo.IsDevelopment)) | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+  {{- end }}
+{{- end }}

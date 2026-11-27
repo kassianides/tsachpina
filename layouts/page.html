@@ -1,0 +1,31 @@
+{{ define "main" }}
+  <article class="article">
+    <header class="article__header">
+      {{- if eq .Section "articles" }}
+      <p class="meta">
+        <time datetime="{{ .Date | time.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+        · {{ T "min_read" .ReadingTime }}{{ if .Draft }} · <span class="badge">{{ T "draft" }}</span>{{ end }}
+      </p>
+      {{- else }}
+      {{- with or .Params.category .Params.format }}<p class="overline">{{ . }}</p>{{ end }}
+      {{- end }}
+      <h1 class="article__title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="article__lede">{{ . }}</p>{{ end }}
+      {{- with .Params.publisher }}<p class="meta">{{ . }}{{ with $.Date }}{{ if not .IsZero }} · {{ .Year }}{{ end }}{{ end }}</p>{{ end }}
+      {{- with .Params.link }}<p><a class="btn" href="{{ . }}">{{ if eq $.Section "publications" }}{{ T "read_it" }}{{ else }}{{ T "visit_project" }}{{ end }} &nearr;</a></p>{{ end }}
+    </header>
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+
+    {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
+
+    {{- if eq .Section "articles" }}
+    <nav class="pager" aria-label="{{ T "more_articles" }}">
+      {{- with .PrevInSection }}<a class="pager__link" href="{{ .RelPermalink }}"><span class="meta">{{ T "newer" }}</span>{{ .LinkTitle }}</a>{{ end }}
+      {{- with .NextInSection }}<a class="pager__link pager__link--next" href="{{ .RelPermalink }}"><span class="meta">{{ T "older" }}</span>{{ .LinkTitle }}</a>{{ end }}
+    </nav>
+    {{- end }}
+  </article>
+{{ end }}

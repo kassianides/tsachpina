@@ -1,0 +1,66 @@
+{{- /*
+A product page: a hero with actions, screenshots, a feature grid, then the
+page's own Markdown (story, how-to), and a closing call to action. Everything
+comes from the page's front matter and content:
+
+  overline = '…'                       small label above the title
+  facts = ['…', '…']                   short facts under the actions
+  [[actions]] label, url, primary      buttons (primary = true for the main one)
+  [[shots]] src, alt, caption          screenshots, from static/
+  [[features]] title, text             the feature grid
+  closing = '…'                        text beside the closing buttons
+*/ -}}
+{{ define "main" }}
+  {{- $actions := .Params.actions | default slice }}
+  <article class="promo">
+    <header class="promo__hero">
+      {{- with .Params.overline }}<p class="overline">{{ . }}</p>{{ end }}
+      <h1 class="promo__title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="promo__lede">{{ . }}</p>{{ end }}
+      {{- with $actions }}
+      <p class="promo__actions">
+        {{- range . }}
+        <a class="btn{{ if not .primary }} btn--ghost{{ end }}" href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} rel="noopener"{{ end }}>{{ .label }}{{ if strings.HasPrefix .url "http" }} &nearr;{{ end }}</a>
+        {{- end }}
+      </p>
+      {{- end }}
+      {{- with .Params.facts }}
+      <ul class="promo__facts">{{ range . }}<li class="pill">{{ . }}</li>{{ end }}</ul>
+      {{- end }}
+    </header>
+
+    {{- with .Params.shots }}
+    <div class="promo__shots">
+      {{- range . }}
+      <figure class="promo__shot">
+        <img src="{{ .src | relURL }}" alt="{{ .alt }}" width="1440" height="960" loading="lazy" decoding="async">
+        {{- with .caption }}<figcaption class="meta">{{ . }}</figcaption>{{ end }}
+      </figure>
+      {{- end }}
+    </div>
+    {{- end }}
+
+    {{- with .Params.features }}
+    <ul class="promo__features">
+      {{- range . }}
+      <li class="promo__feature"><h2 class="promo__feature-title">{{ .title }}</h2><p>{{ .text }}</p></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+
+    <div class="prose promo__body">
+      {{ .Content }}
+    </div>
+
+    {{- with $actions }}
+    <footer class="promo__closing">
+      {{- with $.Params.closing }}<p class="promo__closing-text">{{ . }}</p>{{ end }}
+      <p class="promo__actions">
+        {{- range . }}
+        <a class="btn{{ if not .primary }} btn--ghost{{ end }}" href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} rel="noopener"{{ end }}>{{ .label }}{{ if strings.HasPrefix .url "http" }} &nearr;{{ end }}</a>
+        {{- end }}
+      </p>
+    </footer>
+    {{- end }}
+  </article>
+{{ end }}

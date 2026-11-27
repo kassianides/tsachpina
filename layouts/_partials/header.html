@@ -1,0 +1,17 @@
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="{{ "/" | relLangURL }}">
+      {{ partial "logo.html" . }}
+      {{- with site.Params.brand }}
+    <span class="brand__name">{{ .name }}{{ with .suffix }} <span class="brand__suffix">{{ . }}</span>{{ end }}</span>
+    {{- else }}
+    <span class="brand__name">{{ site.Title }}</span>
+    {{- end }}
+    </a>
+    {{ partial "menu.html" (dict "menuID" "main" "page" .) }}
+    <div class="header-tools">
+      {{ partial "language-switch.html" . }}
+      {{ partial "theme-toggle.html" . }}
+    </div>
+  </div>
+</header>

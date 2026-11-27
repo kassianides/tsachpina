@@ -1,0 +1,26 @@
+{{- /*
+文A language switcher. Each language links to this page's translation when
+there is one, otherwise to that language's home page. A plain <details>
+element: it works without JavaScript; site.js only closes it on outside clicks.
+
+@context {page} . The current page.
+*/ -}}
+{{- if hugo.IsMultilingual }}
+  {{- $page := . }}
+  <details class="lang">
+    <summary class="icon-btn lang__toggle" title="{{ T "change_language" }}">
+      <span aria-hidden="true">文A</span><span class="visually-hidden">{{ T "change_language" }}</span>
+    </summary>
+    <ul class="lang__menu">
+      {{- range hugo.Sites }}
+        {{- $lang := .Language.Lang }}
+        {{- $target := .Home }}
+        {{- range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = . }}{{ end }}{{ end }}
+        <li>
+          <a href="{{ $target.RelPermalink }}" hreflang="{{ $lang }}" lang="{{ $lang }}"
+            {{- if eq $lang $page.Language.Lang }} aria-current="true"{{ end }}>{{ .Language.Label }}</a>
+        </li>
+      {{- end }}
+    </ul>
+  </details>
+{{- end }}

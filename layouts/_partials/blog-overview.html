@@ -1,0 +1,94 @@
+{{- /*
+The blog's overview: the hero with the introduction and social links, the Now
+and Archive panel, the page's own text, selected projects and recent articles.
+Shown on the home page, or on a page with layout = 'blog' when the home page
+holds the discussion board.
+*/ -}}
+  <section class="hero">
+    <div class="hero__main">
+      <h1 class="hero__title">
+        {{- range site.Params.hero.lines }}
+        <span class="hero__line"><span class="hero__accent">{{ .accent }}</span> {{ .rest }}</span>
+        {{- end }}
+      </h1>
+      {{- with site.Params.hero.intro }}
+      <p class="hero__intro">{{ . }}</p>
+      {{- end }}
+      <div class="hero__actions">
+        {{- with site.GetPage "/start-here" }}
+        <a class="btn btn--ghost" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+        {{- end }}
+        {{- range site.Params.social }}
+        <a class="icon-btn social-link" href="{{ .url }}" rel="me noopener" title="{{ .name }}" aria-label="{{ .name }}">
+          {{- with .icon }}{{ partial "social-icon.html" . }}{{ else }}{{ .name }}{{ end -}}
+        </a>
+        {{- end }}
+      </div>
+    </div>
+
+    <aside class="hero__panel">
+      {{- with site.Params.now }}
+      <div class="panel-block">
+        <p class="overline">{{ .label | default "Now" }}</p>
+        <p class="panel-title">{{ .title }}</p>
+        {{- with .text }}<p class="panel-text">{{ . }}</p>{{ end }}
+      </div>
+      {{- end }}
+      {{- $articles := where site.RegularPages "Section" "articles" }}
+      {{- $publications := where site.RegularPages "Section" "publications" }}
+      {{- $projects := where site.RegularPages "Section" "projects" }}
+      <div class="panel-block">
+        <p class="overline">{{ T "archive" }}</p>
+        <div class="stats">
+          <div class="stat"><span class="stat__num">{{ len $articles }}</span><span class="stat__label">{{ T "count_articles" (len $articles) }}</span></div>
+          <div class="stat"><span class="stat__num">{{ len $publications }}</span><span class="stat__label">{{ T "count_publications" (len $publications) }}</span></div>
+          <div class="stat"><span class="stat__num">{{ len $projects }}</span><span class="stat__label">{{ T "count_projects" (len $projects) }}</span></div>
+        </div>
+      </div>
+      <div class="panel-block panel-block--inline">
+        <p class="overline">{{ T "last_updated" }}</p>
+        <p class="panel-text">{{ site.Lastmod | time.Format ":date_medium" }}</p>
+      </div>
+    </aside>
+  </section>
+
+  {{- with .Content }}
+  <section class="section prose">{{ . }}</section>
+  {{- end }}
+
+  {{- with site.GetPage "/projects" }}
+  {{- with .RegularPages }}
+  <section class="section">
+    <div class="section__head">
+      <h2>{{ T "selected_projects" }}</h2>
+      <a class="section__more" href="{{ (site.GetPage "/projects").RelPermalink }}">{{ T "view_all" }}</a>
+    </div>
+    <div class="rows">
+      {{- range first 5 . }}{{ partial "project-row.html" . }}{{ end }}
+    </div>
+  </section>
+  {{- end }}
+  {{- end }}
+
+  {{- with where site.RegularPages "Section" "articles" }}
+  <section class="section">
+    <div class="section__head">
+      <h2>{{ (site.GetPage "/articles").Title }}</h2>
+      <a class="section__more" href="{{ (site.GetPage "/articles").RelPermalink }}">{{ T "view_all" }}</a>
+    </div>
+    <div class="writing">
+      {{- with index . 0 }}
+      <a class="card card--feature" href="{{ .RelPermalink }}">
+        <span class="meta">{{ .Date | time.Format "Jan 2" }} · {{ T "min_read" .ReadingTime }}{{ if .Draft }} · <span class="badge">{{ T "draft" }}</span>{{ end }}</span>
+        <span class="card__title">{{ .LinkTitle }}</span>
+        <span class="card__text">{{ .Summary | plainify | strings.Truncate 280 }}</span>
+      </a>
+      {{- end }}
+      {{- with after 1 (first 5 .) }}
+      <div class="post-list">
+        {{- range . }}{{ partial "post-row.html" . }}{{ end }}
+      </div>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}

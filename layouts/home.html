@@ -1,0 +1,18 @@
+{{- /*
+Home page. With data set in content/_index.md (data = 'discuss'), it opens on
+the discussion board and the blog moves to a page with layout = 'blog'.
+Without it, it shows the blog overview.
+*/ -}}
+{{ define "main" }}
+  {{- with site.Params.announcement }}
+  <div class="notice">{{ . | markdownify }}</div>
+  {{- end }}
+
+  {{- if .Params.data }}
+    {{- partial "discuss-board.html" . }}
+  {{- else }}
+    {{- partial "blog-overview.html" . }}
+  {{- end }}
+
+  {{- partial "publish-files.html" . }}
+{{ end }}

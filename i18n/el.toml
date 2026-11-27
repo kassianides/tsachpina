@@ -1,0 +1,154 @@
+# Tsachpina theme: interface text (Greek / Ελληνικά).
+
+dark_mode = "Σκούρο θέμα"
+light_mode = "Φωτεινό θέμα"
+change_language = "Αλλαγή γλώσσας"
+
+# Home
+archive = "Αρχείο"
+selected_projects = "Επιλεγμένα έργα"
+view_all = "Όλα"
+last_updated = "Τελευταία ενημέρωση"
+
+# Lists and pages
+draft = "Πρόχειρο"
+nothing_here = "Δεν υπάρχει ακόμη τίποτα εδώ. Ξαναπεράστε σύντομα."
+more_articles = "Περισσότερα άρθρα"
+newer = "Νεότερο"
+older = "Παλαιότερο"
+read_it = "Διαβάστε το"
+visit_project = "Δείτε το έργο"
+
+# Cookie notice
+cookie_text = "Ο ιστότοπος δεν χρησιμοποιεί cookies παρακολούθησης ή διαφήμισης. Θυμάται μόνο, στον browser σας, την επιλογή φωτεινού ή σκούρου θέματος, τις επιλογές σας στη Συζήτηση και ότι είδατε αυτή την ειδοποίηση."
+privacy_policy = "Πολιτική απορρήτου"
+ok = "Εντάξει"
+
+# Footer
+# "All rights reserved." stays in English; the theme label is translated.
+all_rights_reserved = "All rights reserved."
+theme = "Θέμα"
+built_with = "Φτιαγμένο με"
+and = "και"
+love = "αγάπη"
+
+# Sitemap page
+home = "Αρχική"
+pages = "Σελίδες"
+tags = "Ετικέτες"
+
+# 404
+page_not_found = "Η σελίδα δεν βρέθηκε"
+not_found_text = "Αυτή δεν είναι η σελίδα που ψάχνετε…"
+back_home = "Αρχική σελίδα"
+
+# Σελίδα Συζήτησης (layout "discuss")
+board_saved = "Οι επιλογές σας αποθηκεύονται σε αυτόν τον browser"
+board_reset = "Επαναφορά"
+board_copy_picks = "Αντιγραφή επιλογών"
+board_share = "Κοινοποίηση"
+board_example_all = "Ενδεικτικά δεδομένα: κάθε βαθμολογία είναι υπόθεση"
+board_example = "Ενδεικτικά δεδομένα"
+board_noscript = "Ενεργοποιήστε τη JavaScript για να δείτε το γράφημα. Οι βαθμολογίες είναι στον πίνακα παρακάτω."
+board_scores_table = "Οι βαθμολογίες σε πίνακα"
+board_outcome_col = "Αποτέλεσμα (0–5)"
+board_source = "Πηγή"
+board_focus = "Εστίαση"
+board_weights = "Κριτήρια και βάρη"
+board_copy_md = "Αντιγραφή σε Markdown"
+board_message_line = "Μήνυμα"
+board_question = "Η ερώτηση, απλά"
+board_session = "Συνάντηση"
+board_outcome = "Ζητούμενο αποτέλεσμα"
+board_recommended = "Προτείνεται"
+board_why = "Γιατί:"
+board_id = "Κωδ."
+board_hypothesis = "Υπόθεση"
+board_rests_on = "Βασίζεται σε"
+board_status = "Κατάσταση"
+board_weakest = "Η πιο αδύναμη"
+board_weakest_note = "Η {{ . }} είναι η πιο αδύναμη από όσες μετράνε."
+board_do_first = "Πρώτα αυτά"
+board_queued = "Στη σειρά"
+board_topics_grid = "Θέματα κατά αντίκτυπο και κόπο"
+board_keyboard = "Πληκτρολόγιο: εστιάστε σε ένα θέμα και μετακινήστε το με τα βέλη· το Enter το βάζει στη σειρά."
+impact_high = "Μεγάλος αντίκτυπος"
+impact_medium = "Μέτριος αντίκτυπος"
+impact_low = "Μικρός αντίκτυπος"
+effort_small = "Λίγος κόπος"
+effort_medium = "Μέτριος κόπος"
+effort_large = "Πολύς κόπος"
+status_untested = "δεν ελέγχθηκε"
+status_supported = "επιβεβαιώνεται"
+status_weakened = "αποδυναμώθηκε"
+status_refuted = "διαψεύστηκε"
+claim_observed = "τεκμηριωμένο"
+claim_owner = "δική μου επιλογή"
+claim_inference = "συμπέρασμα"
+claim_assumption = "υπόθεση"
+# Κείμενα που γράφει το script της σελίδας
+board_js_link_copied = "Ο σύνδεσμος αντιγράφηκε"
+board_js_copied = "Αντιγράφηκε"
+board_js_copy_failed = "Η αντιγραφή απέτυχε"
+board_js_my_picks = "Οι επιλογές μου"
+board_js_curve_shows = "Στο γράφημα"
+board_js_priorities_md = "Προτεραιότητες (στα 100)"
+board_js_weights_md = "Βάρη"
+board_js_message_md = "Μήνυμα"
+board_js_decisions_md = "Ανοιχτές αποφάσεις"
+board_js_no_pick = "χωρίς επιλογή"
+board_js_recommended_md = "προτείνεται"
+board_js_topics_md = "Επόμενα θέματα"
+board_js_queued_md = "στη σειρά"
+
+# Σελίδα λήψεων (layout "brand-assets")
+read_online = "Ανάγνωση online"
+download = "Λήψη"
+
+# Αρχείο αλλαγών ιδιοκτήτη (layout "changelog")
+log_owner_only = "Μόνο για τον ιδιοκτήτη · χωρίς σύνδεσμο"
+log_now = "Τώρα"
+log_theme = "Θέμα"
+log_hugo = "Hugo"
+log_languages = "Γλώσσες"
+log_home_page = "Αρχική σελίδα"
+log_hosting = "Φιλοξενία"
+log_site = "Ιστότοπος"
+log_theme_names = "Ονόματα θέματος"
+log_from = "από {{ . }}"
+log_milestones = "Ορόσημα"
+log_all_changes = "Όλες οι αλλαγές, οι νεότερες πρώτα"
+log_filter = "Εμφάνιση αλλαγών ανά τομέα"
+log_all = "Όλες"
+
+# Προφίλ συγγραφέα (layout "profile")
+profile_about = "Σχετικά"
+profile_experience = "Εμπειρία"
+profile_education = "Εκπαίδευση"
+profile_interests = "Ερευνητικά ενδιαφέροντα"
+profile_skills = "Δεξιότητες"
+profile_languages = "Γλώσσες"
+profile_open_to = "Ανοιχτός/ή σε"
+profile_present = "σήμερα"
+profile_discuss = "Μπείτε στη συζήτηση"
+profile_discuss_text = "Τα θέματα με τα οποία ασχολούμαι, ανοιχτά για συζήτηση."
+
+# Plurals (tables must come last in TOML)
+[count_articles]
+  one = "άρθρο"
+  other = "άρθρα"
+[count_publications]
+  one = "δημοσίευση"
+  other = "δημοσιεύσεις"
+[count_projects]
+  one = "έργο"
+  other = "έργα"
+[min_read]
+  one = "{{ .Count }} λεπτό ανάγνωσης"
+  other = "{{ .Count }} λεπτά ανάγνωσης"
+[log_entries]
+  one = "{{ .Count }} καταχώριση"
+  other = "{{ .Count }} καταχωρίσεις"
+[log_commits]
+  one = "{{ .Count }} commit"
+  other = "{{ .Count }} commits"

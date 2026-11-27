@@ -1,0 +1,9 @@
+{{- /*
+Renders a post as a compact row: date, reading time, title.
+
+@context {page} . The post page.
+*/}}
+<a class="post-row" href="{{ .RelPermalink }}">
+  <span class="meta">{{ .Date | time.Format "Jan 2" }} · {{ T "min_read" .ReadingTime }}{{ if .Draft }} · <span class="badge">{{ T "draft" }}</span>{{ end }}</span>
+  <span class="post-row__title">{{ .LinkTitle }}</span>
+</a>

@@ -1,0 +1,21 @@
+{{- /* The theme's stylesheet, followed by the site's own assets/css/site.css when
+   the site has one: site rules stay out of the theme, and both ship as one file. */ -}}
+{{- with resources.Get "css/main.css" }}
+  {{- $css := . }}
+  {{- with resources.Get "css/site.css" }}
+    {{- $css = slice $css . | resources.Concat "css/main.css" }}
+  {{- end }}
+  {{- $opts := dict
+    "minify" (cond hugo.IsDevelopment false true)
+    "sourceMap" (cond hugo.IsDevelopment "linked" "none")
+  }}
+  {{- with $css | css.Build $opts }}
+    {{- if hugo.IsDevelopment }}
+      <link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{- else }}
+      {{- with . | fingerprint }}
+        <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}

@@ -1,0 +1,161 @@
+{{- /*
+Author profile, in the manner of a professional networking page, for academics
+and anyone presenting their own ideas and work. Everything comes from the
+page's front matter and content:
+
+  [profile]
+    name, headline, location, affiliation   the card
+    avatar = 'images/…'                     a square image in static/ (else initials)
+    open_to = ['…']                          pills under the headline
+    example = true                           shows an "Example data" label
+  [[experience]] role, org, place, from, to, text
+  [[education]]  degree, school, from, to, text
+  interests = ['…']   skills = ['…']
+  [[spoken]] name, level
+  [[links]] name, url                       extra links; params.social is shown too
+
+The page's Markdown is the About section. Publications and Projects list the
+site's own sections automatically (the newest five each).
+*/ -}}
+{{ define "main" }}
+  {{- $p := .Params.profile | default dict }}
+  {{- $name := $p.name | default site.Params.author | default site.Title }}
+  {{- /* Initials from the first and last name, skipping titles such as "Dr." */}}
+  {{- $words := slice }}
+  {{- range split $name " " }}{{ if and . (not (strings.HasSuffix . ".")) }}{{ $words = $words | append . }}{{ end }}{{ end }}
+  {{- $initials := "" }}
+  {{- with $words }}{{ $initials = printf "%s%s" (substr (index . 0) 0 1) (cond (gt (len .) 1) (substr (index (last 1 .) 0) 0 1) "") }}{{ end }}
+  {{- $publications := where (where site.RegularPages "Section" "publications") "Draft" false }}
+  {{- $projects := where (where site.RegularPages "Section" "projects") "Draft" false }}
+  <article class="profile">
+    <header class="profile__card">
+      <div class="profile__cover" aria-hidden="true"></div>
+      <div class="profile__id">
+        {{- with $p.avatar }}
+        <img class="profile__avatar" src="{{ . | relURL }}" alt="" width="160" height="160">
+        {{- else }}
+        <span class="profile__avatar profile__avatar--initials" aria-hidden="true">{{ $initials }}</span>
+        {{- end }}
+        <div class="profile__who">
+          <h1 class="profile__name">{{ $name }}</h1>
+          {{- with $p.headline }}<p class="profile__headline">{{ . }}</p>{{ end }}
+          <p class="profile__meta meta">
+            {{- with $p.affiliation }}<span>{{ . }}</span>{{ end }}
+            {{- with $p.location }}<span>{{ . }}</span>{{ end }}
+            {{- if $p.example }}<span class="pill">{{ T "board_example" }}</span>{{ end }}
+          </p>
+          {{- with $p.open_to }}
+          <p class="profile__open"><span class="profile__open-label">{{ T "profile_open_to" }}</span>{{ range . }}<span class="pill">{{ . }}</span>{{ end }}</p>
+          {{- end }}
+        </div>
+        <p class="profile__links">
+          {{- range site.Params.social }}
+          <a class="icon-btn social-link" href="{{ .url }}" rel="me noopener" title="{{ .name }}" aria-label="{{ .name }}">
+            {{- with .icon }}{{ partial "social-icon.html" . }}{{ else }}{{ .name }}{{ end -}}
+          </a>
+          {{- end }}
+          {{- range $.Params.links }}<a class="btn btn--ghost btn--sm" href="{{ .url }}" rel="noopener">{{ .name }}</a>{{ end }}
+        </p>
+      </div>
+    </header>
+
+    <div class="profile__grid">
+      <div class="profile__main">
+        {{- with .Content }}
+        <section class="profile__section" aria-labelledby="profile-about">
+          <h2 class="profile__h" id="profile-about">{{ T "profile_about" }}</h2>
+          <div class="prose profile__about">{{ . }}</div>
+        </section>
+        {{- end }}
+
+        {{- with .Params.experience }}
+        <section class="profile__section" aria-labelledby="profile-exp">
+          <h2 class="profile__h" id="profile-exp">{{ T "profile_experience" }}</h2>
+          <ol class="profile__timeline">
+            {{- range . }}
+            <li class="profile__item">
+              <span class="profile__mark" aria-hidden="true">{{ substr .org 0 1 }}</span>
+              <div>
+                <h3 class="profile__role">{{ .role }}</h3>
+                <p class="profile__org">{{ .org }}{{ with .place }} · {{ . }}{{ end }}</p>
+                <p class="profile__dates meta">{{ .from }} – {{ .to | default (T "profile_present") }}</p>
+                {{- with .text }}<p class="profile__text">{{ . }}</p>{{ end }}
+              </div>
+            </li>
+            {{- end }}
+          </ol>
+        </section>
+        {{- end }}
+
+        {{- with .Params.education }}
+        <section class="profile__section" aria-labelledby="profile-edu">
+          <h2 class="profile__h" id="profile-edu">{{ T "profile_education" }}</h2>
+          <ol class="profile__timeline">
+            {{- range . }}
+            <li class="profile__item">
+              <span class="profile__mark profile__mark--edu" aria-hidden="true">{{ substr .school 0 1 }}</span>
+              <div>
+                <h3 class="profile__role">{{ .school }}</h3>
+                <p class="profile__org">{{ .degree }}</p>
+                <p class="profile__dates meta">{{ .from }} – {{ .to | default (T "profile_present") }}</p>
+                {{- with .text }}<p class="profile__text">{{ . }}</p>{{ end }}
+              </div>
+            </li>
+            {{- end }}
+          </ol>
+        </section>
+        {{- end }}
+
+        {{- with $publications }}
+        <section class="profile__section" aria-labelledby="profile-pubs">
+          <div class="profile__head">
+            <h2 class="profile__h" id="profile-pubs">{{ (site.GetPage "/publications").Title }}</h2>
+            <a class="section__more" href="{{ (site.GetPage "/publications").RelPermalink }}">{{ T "view_all" }}</a>
+          </div>
+          <div class="rows">{{ range first 5 . }}{{ partial "publication-row.html" . }}{{ end }}</div>
+        </section>
+        {{- end }}
+
+        {{- with $projects }}
+        <section class="profile__section" aria-labelledby="profile-projects">
+          <div class="profile__head">
+            <h2 class="profile__h" id="profile-projects">{{ (site.GetPage "/projects").Title }}</h2>
+            <a class="section__more" href="{{ (site.GetPage "/projects").RelPermalink }}">{{ T "view_all" }}</a>
+          </div>
+          <div class="rows">{{ range first 5 . }}{{ partial "project-row.html" . }}{{ end }}</div>
+        </section>
+        {{- end }}
+      </div>
+
+      <aside class="profile__side">
+        {{- with .Params.interests }}
+        <section class="profile__section profile__section--side" aria-labelledby="profile-interests">
+          <h2 class="profile__h" id="profile-interests">{{ T "profile_interests" }}</h2>
+          <ul class="pills profile__pills">{{ range . }}<li class="pill">{{ . }}</li>{{ end }}</ul>
+        </section>
+        {{- end }}
+        {{- with .Params.skills }}
+        <section class="profile__section profile__section--side" aria-labelledby="profile-skills">
+          <h2 class="profile__h" id="profile-skills">{{ T "profile_skills" }}</h2>
+          <ul class="pills profile__pills">{{ range . }}<li class="pill">{{ . }}</li>{{ end }}</ul>
+        </section>
+        {{- end }}
+        {{- with .Params.spoken }}
+        <section class="profile__section profile__section--side" aria-labelledby="profile-langs">
+          <h2 class="profile__h" id="profile-langs">{{ T "profile_languages" }}</h2>
+          <dl class="profile__langs">
+            {{- range . }}<div><dt>{{ .name }}</dt><dd class="meta">{{ .level }}</dd></div>{{ end }}
+          </dl>
+        </section>
+        {{- end }}
+        {{- with site.GetPage "/" }}{{ if .Params.data }}
+        <section class="profile__section profile__section--side profile__cta" aria-labelledby="profile-discuss">
+          <h2 class="profile__h" id="profile-discuss">{{ T "profile_discuss" }}</h2>
+          <p class="meta">{{ T "profile_discuss_text" }}</p>
+          <a class="btn btn--sm" href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a>
+        </section>
+        {{- end }}{{ end }}
+      </aside>
+    </div>
+  </article>
+{{ end }}

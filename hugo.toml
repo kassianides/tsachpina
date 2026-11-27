@@ -1,0 +1,4 @@
+[module]
+  [module.hugoVersion]
+    extended = false
+    min = '0.170.1'   # latest release; see theme.toml [hugo] for the fork and commits tested

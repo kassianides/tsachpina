@@ -1,0 +1,36 @@
+{{- /* llms.txt (llmstxt.org): a Markdown map of the site for AI assistants. Rendered by publish-files.html with the site as context. Pages marked noindex are left out. */ -}}
+{{- $site := . -}}
+{{- $public := where (where .RegularPages "Draft" false) "Params.noindex" "!=" true -}}
+# {{ .Title }}
+
+> {{ .Params.description }}
+
+{{ with .Params.author }}{{ . }}{{ end }} publishes articles, publications and projects here. The main language is {{ .Language.Label }}; other languages are listed below. Each entry below links to the full page; pages are plain HTML with no login.
+{{ range $section := slice "articles" "publications" "projects" }}
+{{- with where $public "Section" $section }}
+
+## {{ ($site.GetPage (printf "/%s" $section)).Title }}
+
+{{ range . -}}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{ end }}
+{{- end }}
+{{- end }}
+
+## Follow
+
+{{ range .Params.social }}- [{{ .name }}]({{ .url }})
+{{ end }}
+{{- if gt (len hugo.Sites) 1 }}
+## Other languages
+
+{{ range hugo.Sites }}{{ if ne .Language.Lang $site.Language.Lang }}- [{{ .Language.Label }}]({{ .Home.Permalink }}): the site in {{ .Language.Label }}.
+{{ end }}{{ end }}
+{{ end -}}
+## Optional
+
+- [Sitemap]({{ "sitemap.xml" | absURL }}): every public page (XML).
+{{ with .GetPage "/sitemap" }}- [{{ .Title }}]({{ .Permalink }}): the same, as a readable page.
+{{ end }}{{ with .GetPage "/privacy" }}- [{{ .Title }}]({{ .Permalink }})
+{{ end }}{{ with .GetPage "/terms" }}- [{{ .Title }}]({{ .Permalink }})
+{{ end }}

@@ -1,0 +1,5 @@
+# Output of building the example site
+exampleSite/public/
+exampleSite/resources/_gen/
+exampleSite/.hugo_build.lock
+.DS_Store

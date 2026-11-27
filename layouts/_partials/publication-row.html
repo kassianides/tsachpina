@@ -1,0 +1,14 @@
+{{- /*
+Renders a publication as a list row: year, title, publisher and kind.
+
+@context {page} . The publication page.
+*/}}
+<a class="row" href="{{ .RelPermalink }}">
+  <span class="row__logo row__logo--year" aria-hidden="true">{{ .Date.Format "06" }}</span>
+  <span class="row__body">
+    <span class="row__title">{{ .LinkTitle }}{{ if .Draft }} <span class="badge">{{ T "draft" }}</span>{{ end }}</span>
+    <span class="row__desc">{{ with .Params.publisher }}{{ . }} · {{ end }}{{ .Date.Year }}</span>
+  </span>
+  {{- with .Params.format }}<span class="pill row__pill">{{ . }}</span>{{ end }}
+  <span class="row__arrow" aria-hidden="true">&rarr;</span>
+</a>

@@ -1,0 +1,89 @@
+# Example configuration for the Tsachpina theme. Copy this folder's contents to
+# a new Hugo site, then change the values below. Needs Hugo 0.170.1 or newer.
+baseURL = 'https://example.org/'
+title = 'Your name'
+theme = 'tsachpina'
+disableHugoGeneratorInject = true
+enableRobotsTXT = true
+
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = false
+
+[taxonomies]
+  tag = 'tags'
+
+[outputs]
+  home = ['html']
+  section = ['html']
+  taxonomy = ['html']
+  term = ['html']
+
+[params]
+  description = 'The personal website of Your Name.'
+  author = 'Your Name'
+  copyrightSince = 2026
+  announcement = ''
+
+  # Header wordmark: name in bold, suffix lighter (hidden on narrow screens).
+  [params.brand]
+    name = 'Your name'
+    suffix = '…a short tagline'
+
+  [params.hero]
+    lines = [
+      { accent = 'Build', rest = 'thoughtfully.' },
+      { accent = 'Write', rest = 'it down.' },
+    ]
+    intro = 'Who you are, what you work on, and what this site is for.'
+
+  [params.now]
+    label = 'Now'
+    title = 'What you are working on'
+    text = 'One line about it.'
+
+  # Icons available: github, linkedin, telegram (layouts/_partials/social-icon.html).
+  [[params.social]]
+    name = 'GitHub'
+    icon = 'github'
+    url = 'https://github.com/'
+
+  # robots.txt: folders AI crawlers are asked to skip. Never list secret addresses.
+  [params.robots]
+    private = ['/start-here/', '/assets/']
+
+[languages]
+  [languages.en]
+    label = 'English'
+    locale = 'en-US'
+    weight = 1
+  # Add a language by copying this block, e.g. Greek under /el/:
+  # [languages.el]
+  #   label = 'Ελληνικά'
+  #   locale = 'el-GR'
+  #   weight = 2
+
+[languages.en.menus]
+  [[languages.en.menus.main]]
+    name = 'About'
+    pageRef = '/about'
+    weight = 5
+  [[languages.en.menus.main]]
+    name = 'Blog'
+    pageRef = '/blog'
+    weight = 10
+  [[languages.en.menus.main]]
+    name = 'Articles'
+    pageRef = '/articles'
+    weight = 20
+  [[languages.en.menus.main]]
+    name = 'Projects'
+    pageRef = '/projects'
+    weight = 30
+  [[languages.en.menus.footer]]
+    name = 'Sitemap'
+    pageRef = '/sitemap'
+    weight = 10
+
+[markup.highlight]
+  style = 'github'
+  noClasses = false

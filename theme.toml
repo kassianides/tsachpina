@@ -1,0 +1,25 @@
+# Tsachpina: the theme of kassianides.com, built for and with the site.
+name = 'Tsachpina'
+license = 'MIT'
+licenselink = 'https://github.com/kassianides/tsachpina/blob/main/LICENSE'
+source = 'https://github.com/kassianides/tsachpina'
+demosite = 'https://kassianides.com/'
+description = 'A young, playful theme that presents any academic project or subject as a discussion board readers can join, with a professional-style author profile for academics. Bilingual, static, no cookies.'
+homepage = 'https://kassianides.com/tsachpina/'
+tags = ['academic', 'discussion', 'profile', 'portfolio', 'blog', 'multilingual', 'dark mode', 'static']
+features = ['discussion board', 'author profile', 'publications and projects', 'English and Greek', 'light and dark', 'owner log', 'no JavaScript required to read']
+min_version = '0.170.1'
+
+[author]
+  name = 'Vik Kassianides'
+  homepage = 'https://kassianides.com/'
+
+# The Hugo it is built on: the owner's fork, kept in step with upstream.
+[hugo]
+  repository = 'https://github.com/kassianides/hugo'
+  upstream = 'https://github.com/gohugoio/hugo'
+  release = 'v0.170.1'                                    # what the site requires (min_version)
+  release_commit = 'c8b03de9564cf846a3986e879727d638bb96ab33'
+  tested_master = 'b3d0a6df018fee0d16c0621c051819fd869ec50c'  # fork master, 0.171.0-DEV, 2026-11-26
+  tested_on = '2026-11-27'
+  edition = 'standard'                                    # the only edition since Hugo 0.170 (no Sass needed)

@@ -1,0 +1,42 @@
+{{- /*
+Standalone "Page not found" page: a full-screen dot field where the dots
+forming "404" glow and twinkle. It skips baseof.html on purpose, and every
+link is root-relative because the server shows this page at any missing path.
+*/ -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}">
+<head>
+  {{ partial "head.html" . }}
+  <meta name="robots" content="noindex">
+  {{- with resources.Get "js/lost.js" }}
+    {{- with . | js.Build (dict "minify" (not hugo.IsDevelopment)) | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+    {{- end }}
+  {{- end }}
+</head>
+<body class="lost">
+  <a class="brand lost__brand" href="{{ "/" | relLangURL }}">
+    {{ partial "logo.html" . }}
+    {{- with site.Params.brand }}
+    <span class="brand__name">{{ .name }}{{ with .suffix }} <span class="brand__suffix">{{ . }}</span>{{ end }}</span>
+    {{- else }}
+    <span class="brand__name">{{ site.Title }}</span>
+    {{- end }}
+  </a>
+
+  <main class="lost__main">
+    <h1 class="visually-hidden">404: {{ T "page_not_found" }}</h1>
+    <div class="lost__field" aria-hidden="true">
+      <canvas class="lost__canvas" data-text="404"></canvas>
+      <noscript><span class="lost__fallback">404</span></noscript>
+    </div>
+    <div class="lost__body">
+      <p class="lost__text">{{ T "not_found_text" }}</p>
+      <a class="lost__btn" href="{{ "/" | relLangURL }}">
+        {{ T "back_home" }}
+        <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{{- /*
+Readable sitemap. Sections follow the main menu's order, each with its pages;
+then the stand-alone pages and tags. Pages marked noindex (such as Start here)
+and unlisted pages (such as the brand assets) are left out.
+*/ -}}
+{{ define "main" }}
+  {{- $public := where (where site.RegularPages "Draft" false) "Params.noindex" "!=" true }}
+  <article class="article">
+    <header class="article__header">
+      <h1 class="article__title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="article__lede">{{ . }}</p>{{ end }}
+    </header>
+
+    <nav class="sitemap" aria-label="{{ .Title }}">
+      <ul>
+        <li><a href="{{ site.Home.RelPermalink }}">{{ T "home" }}</a></li>
+        {{- range site.Menus.main }}
+          {{- with .Page }}
+            {{- if and (eq .Kind "section") (not .Params.noindex) }}
+            <li>
+              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+              {{- with where $public "Section" .Section }}
+              <ul>
+                {{- range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+              </ul>
+              {{- end }}
+            </li>
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- with where $public "Section" "" }}
+        <li>
+          {{ T "pages" }}
+          <ul>
+            {{- range .ByTitle }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+          </ul>
+        </li>
+        {{- end }}
+        {{- with site.Taxonomies.tags }}
+        <li>
+          {{ T "tags" }}
+          <ul>
+            {{- range .ByCount }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a></li>{{ end }}
+          </ul>
+        </li>
+        {{- end }}
+      </ul>
+    </nav>
+  </article>
+{{ end }}

@@ -1,0 +1,12 @@
+{{- /*
+Cookie notice. Hidden until site.js confirms it has not been acknowledged.
+The site sets no cookies; the acknowledgement lives in the browser's local
+storage. Override the wording with params.cookies.text in hugo.toml.
+*/ -}}
+<div class="cookie-notice" role="region" aria-label="Cookies" hidden>
+  <p>
+    {{- with site.Params.cookies.text }}{{ . }}{{ else }}{{ T "cookie_text" }}{{ end }}
+    {{- with site.GetPage "/privacy" }} <a href="{{ .RelPermalink }}">{{ T "privacy_policy" }}</a>{{ end }}
+  </p>
+  <button class="btn" type="button">{{ T "ok" }}</button>
+</div>

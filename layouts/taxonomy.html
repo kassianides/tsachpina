@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <header class="page-header">
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  </header>
+  <ul class="pills pills--lg">
+    {{- range .Pages }}
+    <li><a class="pill" href="{{ .RelPermalink }}">{{ .LinkTitle }} <span class="pill__count">{{ len .Pages }}</span></a></li>
+    {{- end }}
+  </ul>
+{{ end }}

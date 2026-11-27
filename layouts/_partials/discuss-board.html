@@ -1,0 +1,327 @@
+{{- /*
+Discussion board: the subjects on the table, drawn from a data file named in the
+page's front matter (data = 'discuss' reads data/discuss.toml). Called with the
+page as context, from home.html (the landing page).
+
+Everything is rendered here so the page reads without JavaScript. js/discuss.js
+then draws the chart, re-ranks priorities, previews the messaging, moves topics
+on the impact/effort grid and remembers the reader's picks in their browser.
+*/ -}}
+{{- $name := .Params.data | default "discuss" }}
+{{- $d := index hugo.Data $name }}
+{{- if not $d }}{{ errorf "discuss board: data file %q not found (set data in the page front matter)" $name }}{{ end }}
+{{- $example := $d.example }}
+<div class="board" data-board>
+  <header class="board__top">
+    <div class="board__bar">
+      <p class="overline board__crumb">{{ .Title }}</p>
+      <p class="board__tools">
+        <span class="meta board__saved" data-saved hidden>{{ T "board_saved" }}</span>
+        <button type="button" class="btn btn--ghost btn--sm" data-reset hidden>{{ T "board_reset" }}</button>
+        <button type="button" class="btn btn--ghost btn--sm" data-copy-picks hidden>{{ T "board_copy_picks" }}</button>
+        <button type="button" class="btn btn--sm" data-share hidden>{{ T "board_share" }}</button>
+      </p>
+    </div>
+    <h1 class="board__title">{{ $d.title }}</h1>
+    <p class="board__context meta">{{ $d.context }}{{ if $example }} · <span class="pill">{{ T "board_example_all" }}</span>{{ end }}</p>
+  </header>
+
+  {{- /* 1. Value curve */}}
+  {{- with $d.curve }}
+  <section class="board__card board__card--wide" aria-labelledby="curve-title">
+    <div class="board__head">
+      <div>
+        <h2 class="board__h" id="curve-title">{{ .title }}</h2>
+        <p class="board__sub">{{ .subtitle }}</p>
+      </div>
+      <ul class="legend" data-legend>
+        {{- range .series }}
+        <li><button type="button" class="legend__item legend__item--{{ .style }}" data-series="{{ .id }}" aria-pressed="{{ if .hidden }}false{{ else }}true{{ end }}"><span class="legend__swatch" aria-hidden="true"></span><span class="legend__plus" aria-hidden="true">+</span>{{ .name }}</button></li>
+        {{- end }}
+      </ul>
+    </div>
+    <div class="curve" data-curve>
+      <noscript><p class="meta">{{ T "board_noscript" }}</p></noscript>
+    </div>
+    {{- with .reading }}
+    <ul class="curve__reading">
+      {{- range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{- end }}
+    <details class="curve__table">
+      <summary class="meta">{{ T "board_scores_table" }}</summary>
+      <div class="board__scroll">
+        <table class="board__table">
+          <thead>
+            <tr><th scope="col">{{ T "board_outcome_col" }}</th>{{ range .series }}<th scope="col">{{ .name }}</th>{{ end }}<th scope="col">{{ T "board_source" }}</th></tr>
+          </thead>
+          <tbody>
+            {{- $series := .series }}
+            {{- range .factors }}
+            {{- $f := . }}
+            <tr><th scope="row">{{ .name }}</th>{{ range $series }}<td>{{ index $f.scores .id }}</td>{{ end }}<td class="meta">{{ with .source }}{{ or (T (printf "claim_%s" .)) . }}{{ else }}{{ T "claim_assumption" }}{{ end }}</td></tr>
+            {{- end }}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+  {{- end }}
+
+  <div class="board__grid board__grid--three">
+    {{- /* 2. Priorities */}}
+    {{- with $d.priorities }}
+    {{- $badge := .badge | default (T "board_focus") }}
+    {{- $crit := .criteria }}
+    {{- $max := 0.0 }}
+    {{- range $crit }}{{ $max = add $max (mul 5.0 .weight) }}{{ end }}
+    {{- $rows := slice }}
+    {{- range $i, $s := .subjects }}
+      {{- $sum := 0.0 }}
+      {{- range $j, $c := $crit }}{{ $sum = add $sum (mul (float (index $s.scores $j)) $c.weight) }}{{ end }}
+      {{- $score := cond (gt $max 0.0) (int (math.Round (mul 100.0 (div $sum (math.Max $max 0.000001))))) 0 }}
+      {{- $rows = $rows | append (dict "i" $i "name" $s.name "score" $score) }}
+    {{- end }}
+    <section class="board__card" aria-labelledby="prio-title">
+      <h2 class="board__h" id="prio-title">{{ .title }}</h2>
+      <p class="board__sub">{{ .subtitle }}</p>
+      <ul class="weights" aria-label="{{ T "board_weights" }}" data-weights>
+        {{- range $j, $c := $crit }}
+        <li class="weight">
+          <label class="weight__label" for="weight-{{ $j }}">{{ $c.name }} <output for="weight-{{ $j }}">×{{ printf "%.1f" (float $c.weight) }}</output></label>
+          <input class="weight__range" id="weight-{{ $j }}" type="range" min="0" max="2" step="0.1" value="{{ $c.weight }}" data-weight="{{ $j }}">
+        </li>
+        {{- end }}
+      </ul>
+      <ol class="prio" data-prio data-badge="{{ $badge }}">
+        {{- range $n, $r := sort $rows "score" "desc" }}
+        <li class="prio__row" data-index="{{ $r.i }}" data-score="{{ $r.score }}">
+          <label class="prio__label" for="prio-{{ $r.i }}">
+            <span class="prio__name">{{ $r.name }}</span>
+            {{- if eq $n 0 }} <span class="badge prio__badge">{{ $badge }}</span>{{ end }}
+            <span class="prio__score"><output for="prio-{{ $r.i }}">{{ $r.score }}</output><span class="prio__scale">/100</span></span>
+          </label>
+          <input class="prio__range" id="prio-{{ $r.i }}" type="range" min="0" max="100" step="1" value="{{ $r.score }}">
+        </li>
+        {{- end }}
+      </ol>
+    </section>
+    {{- end }}
+
+    {{- /* 3. The case */}}
+    {{- with $d.case }}
+    <section class="board__card" aria-labelledby="case-title">
+      <div class="board__head board__head--tight">
+        <h2 class="board__h" id="case-title">{{ .title }}</h2>
+        <button type="button" class="btn btn--ghost btn--sm" data-copy hidden>{{ T "board_copy_md" }}</button>
+      </div>
+      <p class="board__sub">{{ .subtitle }}</p>
+      <dl class="case" data-case>
+        {{- range .rows }}
+        <div class="case__row"><dt>{{ .label }}</dt><dd>{{ .text }}</dd></div>
+        {{- end }}
+      </dl>
+    </section>
+    {{- end }}
+
+    {{- /* 4. Messaging */}}
+    {{- with $d.messaging }}
+    {{- $pickAt := 0 }}
+    {{- range $i, $l := .lines }}{{ if $l.recommended }}{{ $pickAt = $i }}{{ end }}{{ end }}
+    {{- $pick := index .lines $pickAt }}
+    <section class="board__card" aria-labelledby="msg-title">
+      <h2 class="board__h" id="msg-title">{{ .title }}</h2>
+      <fieldset class="msg" data-msg>
+        <legend class="visually-hidden">{{ T "board_message_line" }}</legend>
+        {{- range $i, $l := .lines }}
+        <label class="msg__option">
+          <input type="radio" name="msg-line" value="{{ $i }}" data-headline="{{ $l.headline }}" data-sub="{{ $l.sub }}"{{ if eq $i $pickAt }} checked{{ end }}>
+          <span>
+            <span class="msg__line">{{ $l.headline }} {{ $l.sub }}</span>
+            {{- with $l.note }}<span class="msg__note">{{ . }}</span>{{ end }}
+          </span>
+        </label>
+        {{- end }}
+      </fieldset>
+      <div class="preview" aria-live="polite">
+        <p class="preview__bar"><span class="preview__brand">{{ .preview_label }}</span><span class="preview__links">{{ .preview_links }}</span></p>
+        <p class="preview__headline"><span data-preview-headline>{{ $pick.headline }}</span><br><span data-preview-sub>{{ $pick.sub }}</span></p>
+        <p class="preview__actions"><span class="preview__btn">{{ .primary_action }}</span><span class="preview__btn preview__btn--ghost">{{ .secondary_action }}</span></p>
+      </div>
+    </section>
+    {{- end }}
+  </div>
+
+  {{- /* 5. Sessions */}}
+  {{- with $d.sessions }}
+  {{- $questions := .questions }}
+  <section class="board__card board__card--wide" aria-labelledby="sessions-title">
+    <h2 class="board__h" id="sessions-title">{{ .title }}</h2>
+    <p class="board__sub">{{ .subtitle }}</p>
+    <div class="sessions">
+      <div class="sessions__cards">
+        {{- range $si, $s := .list }}
+        <article class="session">
+          <header class="session__head">
+            <p class="session__meta meta"><time datetime="{{ $s.date }}">{{ time.Format "Mon 2 Jan" $s.date }}</time> · {{ $s.place }}</p>
+            <span class="pill">{{ $s.status }}</span>
+          </header>
+          <h3 class="session__title">{{ $s.title }}</h3>
+          <ol class="session__qs">
+            {{- range $qi, $q := $questions }}
+            {{- if eq (int $q.session) (add $si 1) }}
+            <li><span class="num" aria-hidden="true">{{ add $qi 1 }}</span><span>{{ $q.question }}</span></li>
+            {{- end }}
+            {{- end }}
+          </ol>
+          {{- if $example }}<p class="session__foot"><span class="pill">{{ T "board_example" }}</span></p>{{ end }}
+        </article>
+        {{- end }}
+      </div>
+      <div class="board__scroll">
+        <table class="board__table sessions__table">
+          <thead><tr><th scope="col">{{ T "board_question" }}</th><th scope="col">{{ T "board_session" }}</th><th scope="col">{{ T "board_outcome" }}</th></tr></thead>
+          <tbody>
+            {{- $list := .list }}
+            {{- range $qi, $q := $questions }}
+            <tr>
+              <td><span class="sessions__q"><span class="num" aria-hidden="true">{{ add $qi 1 }}</span>{{ $q.question }}</span></td>
+              <td>{{ with index $list (sub (int $q.session) 1) }}{{ .title }}{{ end }}</td>
+              <td class="sessions__outcome">{{ $q.outcome }}</td>
+            </tr>
+            {{- end }}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  <div class="board__grid board__grid--even">
+    {{- with $d.decisions }}
+    <section class="board__card" aria-labelledby="dec-title">
+      <h2 class="board__h" id="dec-title">{{ .title }}</h2>
+      <p class="board__sub">{{ .subtitle }}</p>
+      <div class="decisions" data-decisions>
+        {{- range $qi, $q := .list }}
+        <fieldset class="decision" data-decision="{{ $qi }}">
+          <legend class="decision__q"><span class="num" aria-hidden="true">{{ add $qi 1 }}</span>{{ $q.question }}</legend>
+          <div class="decision__options">
+            {{- range $oi, $o := $q.options }}
+            <label class="decision__opt">
+              <input type="radio" name="decision-{{ $qi }}" value="{{ $oi }}"{{ if eq (add $oi 1) (int $q.recommended) }} checked{{ end }}>
+              <span>{{ $o }}{{ if eq (add $oi 1) (int $q.recommended) }} <span class="decision__rec">{{ T "board_recommended" }}</span>{{ end }}</span>
+            </label>
+            {{- end }}
+          </div>
+          {{- with $q.reason }}<p class="decision__why">{{ T "board_why" }} {{ . }}</p>{{ end }}
+        </fieldset>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+
+    {{- with $d.hypotheses }}
+    {{- $weakest := .weakest }}
+    <section class="board__card" aria-labelledby="hyp-title">
+      <h2 class="board__h" id="hyp-title">{{ .title }}</h2>
+      <p class="board__sub">{{ .subtitle }}</p>
+      <div class="board__scroll">
+        <table class="board__table hyp">
+          <thead><tr><th scope="col">{{ T "board_id" }}</th><th scope="col">{{ T "board_hypothesis" }}</th><th scope="col">{{ T "board_rests_on" }}</th><th scope="col">{{ T "board_status" }}</th></tr></thead>
+          <tbody>
+            {{- range .list }}
+            <tr{{ if eq .id $weakest }} class="hyp__weakest"{{ end }}>
+              <th scope="row">{{ .id }}</th>
+              <td>{{ .text }}{{ if eq .id $weakest }} <span class="badge prio__badge">{{ T "board_weakest" }}</span>{{ end }}</td>
+              <td class="meta">{{ .rests_on }}</td>
+              <td><span class="pill">{{ or (T (printf "status_%s" .status)) .status }}</span></td>
+            </tr>
+            {{- end }}
+          </tbody>
+        </table>
+      </div>
+      {{- with .weakest_note }}<p class="hyp__note"><strong>{{ T "board_weakest_note" $weakest }}</strong> {{ . }}</p>{{ end }}
+      {{- with .experiment }}<p class="hyp__exp meta">{{ . }}</p>{{ end }}
+    </section>
+    {{- end }}
+  </div>
+
+  <div class="board__grid board__grid--two">
+    {{- /* 6. Next topics */}}
+    {{- with $d.topics }}
+    {{- $items := .items }}
+    {{- $impacts := slice "high" "medium" "low" }}
+    {{- $efforts := slice "small" "medium" "large" }}
+    <section class="board__card" aria-labelledby="topics-title">
+      <div class="board__head">
+        <div>
+          <h2 class="board__h" id="topics-title">{{ .title }}</h2>
+          <p class="board__sub">{{ .subtitle }}</p>
+        </div>
+        <p class="topics__legend meta"><span class="topics__key topics__key--first" aria-hidden="true"></span>{{ T "board_do_first" }} <span class="topics__key topics__key--queued" aria-hidden="true"></span>{{ T "board_queued" }}</p>
+      </div>
+      <div class="board__scroll">
+        <div class="topics" data-topics role="grid" aria-label="{{ T "board_topics_grid" }}">
+          {{- range $impacts }}
+          {{- $im := . }}
+          <div class="topics__row" role="row">
+            <span class="topics__axis" role="rowheader">{{ T (printf "impact_%s" $im) }}</span>
+            {{- range $efforts }}
+            {{- $ef := . }}
+            <div class="topics__cell{{ if eq $ef "small" }} topics__cell--first{{ end }}" role="gridcell" data-impact="{{ $im }}" data-effort="{{ $ef }}" aria-label="{{ T (printf "impact_%s" $im) }}, {{ T (printf "effort_%s" $ef) }}">
+              {{- range $i, $t := $items }}
+              {{- if and (eq $t.impact $im) (eq $t.effort $ef) }}
+              <button type="button" class="topic" data-topic="{{ $i }}" aria-pressed="{{ if $t.queued }}true{{ else }}false{{ end }}"><span class="topic__dot" aria-hidden="true"></span>{{ $t.name }}</button>
+              {{- end }}
+              {{- end }}
+            </div>
+            {{- end }}
+          </div>
+          {{- end }}
+          <div class="topics__row topics__row--foot" role="row">
+            <span role="columnheader"></span>
+            {{- range $efforts }}<span class="topics__axis topics__axis--x" role="columnheader">{{ T (printf "effort_%s" .) }}</span>{{ end }}
+          </div>
+        </div>
+      </div>
+      <p class="meta topics__hint" data-topics-hint hidden>{{ T "board_keyboard" }}</p>
+    </section>
+    {{- end }}
+
+    {{- /* 7. What this rests on */}}
+    {{- with $d.sources }}
+    <section class="board__card" aria-labelledby="sources-title">
+      <h2 class="board__h" id="sources-title">{{ .title }}</h2>
+      <p class="sources__count"><span class="sources__num">{{ .count }}</span> {{ .count_label }}</p>
+      {{- with .claims }}
+      <ul class="claims">
+        {{- range . }}
+        <li class="claim">
+          <span class="claim__id">{{ .id }}</span>
+          <span class="claim__body">{{ .claim }}<span class="claim__src meta">{{ .source }}</span></span>
+          <span class="claim__kind claim__kind--{{ .kind }}">{{ or (T (printf "claim_%s" .kind)) .kind }}</span>
+        </li>
+        {{- end }}
+      </ul>
+      {{- end }}
+      <h3 class="sources__warn">{{ .unverified_title }}</h3>
+      <ul class="sources__list">
+        {{- range .unverified }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    </section>
+    {{- end }}
+  </div>
+</div>
+
+{{- /* Chart data for js/discuss.js. A JSON data block is not executed, so the CSP allows it. */}}
+<script type="application/json" id="board-data">{{- $t := dict -}}
+{{- range slice "link_copied" "copied" "copy_failed" "my_picks" "curve_shows" "priorities_md" "weights_md" "message_md" "decisions_md" "no_pick" "recommended_md" "topics_md" "queued_md" "impact_high" "impact_medium" "impact_low" "effort_small" "effort_medium" "effort_large" }}
+  {{- $t = merge $t (dict . (T (printf "board_js_%s" .) | default (T .))) }}
+{{- end -}}
+{{ dict "curve" $d.curve "priorities" $d.priorities "topics" $d.topics "case" $d.case "title" $d.title "decisions" $d.decisions "messaging" $d.messaging "t" $t | jsonify | safeJS }}</script>
+{{- with resources.Get "js/discuss.js" }}
+  {{- with . | js.Build (dict "minify" (not hugo.IsDevelopment)) | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+  {{- end }}
+{{- end }}

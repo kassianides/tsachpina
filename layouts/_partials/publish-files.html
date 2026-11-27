@@ -1,0 +1,9 @@
+{{- /*
+Writes llms.txt to the site root from assets/text/. Called from the home
+template; only the default language publishes it.
+*/ -}}
+{{- if eq site.Language.Lang (index hugo.Sites 0).Language.Lang }}
+{{- with resources.Get "text/llms.txt" }}
+  {{- (. | resources.ExecuteAsTemplate "llms.txt" site).Publish }}
+{{- end }}
+{{- end }}

@@ -1,0 +1,87 @@
+{{- /*
+Owner's site log, drawn from the data file named in front matter
+(data = 'changelog' reads data/changelog.toml). The area filter is plain
+radio buttons and CSS (main.css, "Site log"), so it needs no script.
+*/ -}}
+{{ define "main" }}
+{{- $name := .Params.data | default "changelog" }}
+{{- $d := index hugo.Data $name }}
+{{- if not $d }}{{ errorf "changelog layout: data file %q not found" $name }}{{ end }}
+{{- $entries := $d.entries }}
+{{- $commits := 0 }}
+{{- $areas := slice }}
+{{- range $entries }}
+  {{- $commits = add $commits (len (.commits | default slice)) }}
+  {{- $areas = $areas | append .areas }}
+{{- end }}
+{{- $order := slice "theme" "design" "brand" "content" "language" "security" "server" "software" "board" "fix" "tooling" }}
+{{- $first := (index (last 1 $entries) 0).date }}
+{{- $latest := (index $entries 0).date }}
+<article class="article log">
+  <header class="article__header">
+    <p class="overline">{{ T "log_owner_only" }}</p>
+    <h1 class="article__title">{{ .Title }}</h1>
+    {{- with .Description }}<p class="article__lede">{{ . }}</p>{{ end }}
+    <p class="meta">{{ T "log_entries" (len $entries) }} · {{ T "log_commits" $commits }} · {{ time.Format ":date_medium" $first }} – {{ time.Format ":date_medium" $latest }}</p>
+  </header>
+
+  {{- with $d.current }}
+  <section class="log__block" aria-labelledby="log-now">
+    <h2 class="log__h" id="log-now">{{ T "log_now" }}</h2>
+    <dl class="log__now">
+      <div><dt>{{ T "log_theme" }}</dt><dd>{{ .theme }}</dd></div>
+      <div><dt>{{ T "log_hugo" }}</dt><dd>{{ .hugo }}</dd></div>
+      <div><dt>{{ T "log_languages" }}</dt><dd>{{ .languages }}</dd></div>
+      <div><dt>{{ T "log_home_page" }}</dt><dd>{{ .landing }}</dd></div>
+      <div><dt>{{ T "log_hosting" }}</dt><dd>{{ .hosting }}</dd></div>
+      <div><dt>{{ T "log_site" }}</dt><dd>{{ .site }}</dd></div>
+    </dl>
+  </section>
+  {{- end }}
+
+  {{- with $d.themes }}
+  <section class="log__block" aria-labelledby="log-themes">
+    <h2 class="log__h" id="log-themes">{{ T "log_theme_names" }}</h2>
+    <ol class="log__themes">
+      {{- range . }}
+      <li><span class="log__theme">{{ .name }}</span><span class="meta">{{ T "log_from" (time.Format ":date_medium" .from) }}</span>{{ with .note }}<span class="log__theme-note">{{ . }}</span>{{ end }}</li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  <section class="log__block" aria-labelledby="log-milestones">
+    <h2 class="log__h" id="log-milestones">{{ T "log_milestones" }}</h2>
+    <ul class="log__milestones">
+      {{- range $entries }}{{ if .milestone }}
+      <li><time datetime="{{ .date }}">{{ time.Format ":date_medium" .date }}</time> {{ .title }}</li>
+      {{- end }}{{ end }}
+    </ul>
+  </section>
+
+  <section class="log__block" aria-labelledby="log-all">
+    <h2 class="log__h" id="log-all">{{ T "log_all_changes" }}</h2>
+    <div class="log__filter" role="radiogroup" aria-label="{{ T "log_filter" }}">
+      <input class="visually-hidden" type="radio" name="log-area" id="area-all" checked><label class="pill" for="area-all">{{ T "log_all" }}</label>
+      {{- range $order }}{{ if in $areas . }}
+      <input class="visually-hidden" type="radio" name="log-area" id="area-{{ . }}"><label class="pill" for="area-{{ . }}">{{ . }}</label>
+      {{- end }}{{ end }}
+      <ol class="log__entries">
+        {{- range $entries }}
+        <li class="log__entry{{ if .milestone }} log__entry--milestone{{ end }}{{ range .areas }} area-{{ . }}{{ end }}">
+          <p class="log__meta meta">
+            <time datetime="{{ .date }}">{{ time.Format ":date_medium" .date }}</time>
+            {{- range .commits }} · <code>{{ . }}</code>{{ end }}
+          </p>
+          <h3 class="log__title">{{ .title }}</h3>
+          <ul class="log__notes">
+            {{- range .notes }}<li>{{ . }}</li>{{ end }}
+          </ul>
+          <p class="log__areas">{{ range .areas }}<span class="pill">{{ . }}</span>{{ end }}</p>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+  </section>
+</article>
+{{ end }}

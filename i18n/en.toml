@@ -1,0 +1,153 @@
+# Tsachpina theme: interface text (English). Copy this file to add a language.
+
+dark_mode = "Dark mode"
+light_mode = "Light mode"
+change_language = "Change language"
+
+# Home
+archive = "Archive"
+selected_projects = "Selected projects"
+view_all = "View all"
+last_updated = "Last updated"
+
+# Lists and pages
+draft = "Draft"
+nothing_here = "Nothing here yet. Check back soon."
+more_articles = "More articles"
+newer = "Newer"
+older = "Older"
+read_it = "Read it"
+visit_project = "Visit project"
+
+# Cookie notice
+cookie_text = "This site uses no tracking or advertising cookies. It only remembers, in your browser, your light or dark choice, your picks on the discussion board and that you have seen this notice."
+privacy_policy = "Privacy policy"
+ok = "OK"
+
+# Footer
+all_rights_reserved = "All rights reserved."
+theme = "Theme"
+built_with = "Built with"
+and = "and"
+love = "love"
+
+# Sitemap page
+home = "Home"
+pages = "Pages"
+tags = "Tags"
+
+# 404
+page_not_found = "Page not found"
+not_found_text = "This is not the page you’re looking for…"
+back_home = "Back to home"
+
+# Discuss page (layout "discuss")
+board_saved = "Your picks are saved in this browser"
+board_reset = "Reset"
+board_copy_picks = "Copy my picks"
+board_share = "Share"
+board_example_all = "Example data: every score is an assumption"
+board_example = "Example data"
+board_noscript = "Turn on JavaScript to see the chart. The scores are in the table below."
+board_scores_table = "Scores as a table"
+board_outcome_col = "Outcome (0–5)"
+board_source = "Source"
+board_focus = "Focus"
+board_weights = "Criteria and weights"
+board_copy_md = "Copy as Markdown"
+board_message_line = "Message line"
+board_question = "Question, in plain words"
+board_session = "Session"
+board_outcome = "Outcome sought"
+board_recommended = "Recommended"
+board_why = "Why:"
+board_id = "ID"
+board_hypothesis = "Hypothesis"
+board_rests_on = "Rests on"
+board_status = "Status"
+board_weakest = "Weakest"
+board_weakest_note = "{{ . }} is the weakest that matters."
+board_do_first = "Do first"
+board_queued = "Queued"
+board_topics_grid = "Topics by impact and effort"
+board_keyboard = "Keyboard: focus a topic, then use the arrow keys to move it; Enter queues it."
+impact_high = "High impact"
+impact_medium = "Medium impact"
+impact_low = "Low impact"
+effort_small = "Small effort"
+effort_medium = "Medium effort"
+effort_large = "Large effort"
+status_untested = "untested"
+status_supported = "supported"
+status_weakened = "weakened"
+status_refuted = "refuted"
+claim_observed = "observed"
+claim_owner = "my choice"
+claim_inference = "inference"
+claim_assumption = "assumption"
+# Text the page's script writes (copied picks, button feedback)
+board_js_link_copied = "Link copied"
+board_js_copied = "Copied"
+board_js_copy_failed = "Copy failed"
+board_js_my_picks = "My picks"
+board_js_curve_shows = "Curve shows"
+board_js_priorities_md = "Priorities (out of 100)"
+board_js_weights_md = "Weights"
+board_js_message_md = "Message line"
+board_js_decisions_md = "Open decisions"
+board_js_no_pick = "no pick"
+board_js_recommended_md = "recommended"
+board_js_topics_md = "Next topics"
+board_js_queued_md = "queued"
+
+# Downloads page (layout "brand-assets")
+read_online = "Read online"
+download = "Download"
+
+# Owner's site log (layout "changelog")
+log_owner_only = "Owner only · unlisted"
+log_now = "Now"
+log_theme = "Theme"
+log_hugo = "Hugo"
+log_languages = "Languages"
+log_home_page = "Home page"
+log_hosting = "Hosting"
+log_site = "Site"
+log_theme_names = "Theme names"
+log_from = "from {{ . }}"
+log_milestones = "Milestones"
+log_all_changes = "Every change, newest first"
+log_filter = "Show changes by area"
+log_all = "All"
+
+# Author profile (layout "profile")
+profile_about = "About"
+profile_experience = "Experience"
+profile_education = "Education"
+profile_interests = "Research interests"
+profile_skills = "Skills"
+profile_languages = "Languages"
+profile_open_to = "Open to"
+profile_present = "present"
+profile_discuss = "Join the discussion"
+profile_discuss_text = "The subjects I am working on, open for argument."
+
+# Plurals (tables must come last in TOML)
+[count_articles]
+  one = "article"
+  other = "articles"
+[count_publications]
+  one = "publication"
+  other = "publications"
+[count_projects]
+  one = "project"
+  other = "projects"
+[min_read]
+  one = "{{ .Count }} min read"
+  other = "{{ .Count }} min read"
+[log_entries]
+  one = "{{ .Count }} entry"
+  other = "{{ .Count }} entries"
+[log_commits]
+  one = "{{ .Count }} commit"
+  other = "{{ .Count }} commits"

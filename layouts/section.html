@@ -1,0 +1,28 @@
+{{ define "main" }}
+  <header class="page-header">
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Description }}<p class="page-lede">{{ . }}</p>{{ end }}
+    {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  </header>
+
+  {{- if not .RegularPages }}
+  <p class="empty">{{ T "nothing_here" }}</p>
+  {{- else if eq .Section "projects" }}
+  <div class="rows">
+    {{- range .RegularPages }}{{ partial "project-row.html" . }}{{ end }}
+  </div>
+  {{- else if eq .Section "publications" }}
+  <div class="rows">
+    {{- range .RegularPages }}{{ partial "publication-row.html" . }}{{ end }}
+  </div>
+  {{- else }}
+  {{- range .RegularPages.GroupByDate "2006" }}
+  <section class="year-group">
+    <h2 class="overline">{{ .Key }}</h2>
+    <div class="post-list">
+      {{- range .Pages }}{{ partial "post-row.html" . }}{{ end }}
+    </div>
+  </section>
+  {{- end }}
+  {{- end }}
+{{ end }}

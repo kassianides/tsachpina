@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <header class="page-header">
+    <p class="overline">{{ .Parent.LinkTitle }}</p>
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  </header>
+  <div class="post-list">
+    {{- range .Pages }}{{ partial "post-row.html" . }}{{ end }}
+  </div>
+{{ end }}

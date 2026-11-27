@@ -1,0 +1,16 @@
+{{- /*
+Renders a project as a list row: logo, title, description, category, arrow.
+
+@context {page} . The project page.
+*/}}
+<a class="row" href="{{ .RelPermalink }}">
+  <span class="row__logo" aria-hidden="true">
+    {{- with .Params.icon }}<img src="{{ . | relURL }}" alt="">{{ else }}{{ substr .LinkTitle 0 1 }}{{ end -}}
+  </span>
+  <span class="row__body">
+    <span class="row__title">{{ .LinkTitle }}{{ if .Draft }} <span class="badge">{{ T "draft" }}</span>{{ end }}</span>
+    {{- with .Description }}<span class="row__desc">{{ . }}</span>{{ end }}
+  </span>
+  {{- with .Params.category }}<span class="pill row__pill">{{ . }}</span>{{ end }}
+  <span class="row__arrow" aria-hidden="true">&rarr;</span>
+</a>

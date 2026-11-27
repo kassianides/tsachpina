@@ -1,0 +1,38 @@
+{{- /*
+Unlisted page offering downloadable files that sit in the same folder under
+static/. The files, their descriptions and the closing note come from the
+page's front matter ([[files]] and note); its URL too.
+*/ -}}
+{{ define "main" }}
+  {{- $dir := strings.TrimPrefix "/" .RelPermalink }}
+  {{- $files := .Params.files | default slice }}
+  <article class="article">
+    <header class="article__header">
+      <p class="overline">{{ site.Params.brand.name | default site.Title }}</p>
+      <h1 class="article__title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="article__lede">{{ . }}</p>{{ end }}
+    </header>
+
+    <div class="rows">
+      {{- range $files }}
+        {{- $path := printf "static/%s%s" $dir .file }}
+        {{- if os.FileExists $path }}
+          {{- $size := (os.Stat $path).Size }}
+          <div class="row asset">
+            <span class="row__logo" aria-hidden="true">{{ .kind }}</span>
+            <span class="row__body">
+              <span class="row__title">{{ .title }}</span>
+              <span class="row__desc">{{ .text }} {{ printf "%.1f MB" (div (float $size) 1048576) }}</span>
+            </span>
+            <span class="asset__actions">
+              {{- if .read }}<a class="btn btn--ghost" href="{{ .file }}" target="_blank" rel="noopener">{{ T "read_online" }}</a>{{ end }}
+              <a class="btn" href="{{ .file }}" download>{{ T "download" }}</a>
+            </span>
+          </div>
+        {{- end }}
+      {{- end }}
+    </div>
+
+    {{- with .Params.note }}<p class="meta asset__note">{{ . }}</p>{{ end }}
+  </article>
+{{ end }}
